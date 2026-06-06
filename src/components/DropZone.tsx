@@ -65,7 +65,7 @@ export function DropZone({ disabled, onFile }: DropZoneProps) {
           onClick={() => inputRef.current?.click()}
         >
           <FileArchive size={18} />
-          Upload zip file
+          Choose zip file
         </button>
       </div>
 

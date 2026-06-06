@@ -6,6 +6,8 @@ Try it in your browser: https://eleetyson.github.io/twarchive/
 
 ![twarchive home screen](docs/screenshot.png)
 
+![twarchive search results](docs/results.png)
+
 twarchive is a small local app for searching the liked tweets in your X/Twitter archive.
 
 - Free
