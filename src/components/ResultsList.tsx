@@ -1,5 +1,5 @@
-import { useVirtualizer } from '@tanstack/react-virtual'
-import { useRef } from 'react'
+import { useWindowVirtualizer } from '@tanstack/react-virtual'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { SearchResult } from '../types'
 import { ResultCard } from './ResultCard'
 
@@ -10,47 +10,46 @@ type ResultsListProps = {
 }
 
 export function ResultsList({ results, total, onShowMore }: ResultsListProps) {
-  const viewportRef = useRef<HTMLDivElement | null>(null)
-  // TanStack Virtual is intentionally used here to keep large result sets from growing the DOM.
-  // eslint-disable-next-line react-hooks/incompatible-library
-  const rowVirtualizer = useVirtualizer({
+  const listRef = useRef<HTMLDivElement | null>(null)
+  const [scrollMargin, setScrollMargin] = useState(0)
+
+  // Results flow down the page (window scroll), so the virtualizer needs the
+  // list's offset from the top of the document to position rows correctly.
+  useLayoutEffect(() => {
+    setScrollMargin(listRef.current?.offsetTop ?? 0)
+  }, [results.length])
+
+  const rowVirtualizer = useWindowVirtualizer({
     count: results.length,
     getItemKey: (index) => results[index]?.id ?? index,
-    getScrollElement: () => viewportRef.current,
     estimateSize: () => 214,
     overscan: 8,
+    scrollMargin,
   })
-
-  const viewportHeight = Math.min(760, Math.max(220, Math.min(results.length, 4) * 220))
 
   return (
     <div className="results-list">
       <div
-        ref={viewportRef}
-        className="results-viewport"
-        style={{ height: `min(${viewportHeight}px, 68svh)` }}
+        ref={listRef}
+        className="results-canvas"
+        style={{ height: `${rowVirtualizer.getTotalSize()}px` }}
       >
-        <div
-          className="results-canvas"
-          style={{ height: `${rowVirtualizer.getTotalSize()}px` }}
-        >
-          {rowVirtualizer.getVirtualItems().map((virtualItem) => {
-            const result = results[virtualItem.index]
-            if (!result) return null
+        {rowVirtualizer.getVirtualItems().map((virtualItem) => {
+          const result = results[virtualItem.index]
+          if (!result) return null
 
-            return (
-              <div
-                key={virtualItem.key}
-                ref={rowVirtualizer.measureElement}
-                className="results-row"
-                data-index={virtualItem.index}
-                style={{ transform: `translateY(${virtualItem.start}px)` }}
-              >
-                <ResultCard result={result} />
-              </div>
-            )
-          })}
-        </div>
+          return (
+            <div
+              key={virtualItem.key}
+              ref={rowVirtualizer.measureElement}
+              className="results-row"
+              data-index={virtualItem.index}
+              style={{ transform: `translateY(${virtualItem.start - scrollMargin}px)` }}
+            >
+              <ResultCard result={result} />
+            </div>
+          )
+        })}
       </div>
 
       {results.length < total ? (

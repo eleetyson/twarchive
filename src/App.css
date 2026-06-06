@@ -384,12 +384,6 @@
   gap: 12px;
 }
 
-.results-viewport {
-  overflow: auto;
-  padding-right: 4px;
-  scrollbar-gutter: stable;
-}
-
 .results-canvas {
   position: relative;
   width: 100%;
@@ -535,9 +529,5 @@
 
   .search-input-wrap input {
     font-size: 17px;
-  }
-
-  .results-viewport {
-    padding-right: 0;
   }
 }
