@@ -4,6 +4,11 @@
   "version": "0.1.0",
   "description": "Search across every tweet you've ever liked from your X archive, locally.",
   "license": "MIT-0",
+  "homepage": "https://eleetyson.github.io/twarchive/",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/eleetyson/twarchive.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=20"

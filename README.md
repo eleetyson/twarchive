@@ -2,6 +2,10 @@
 
 Search across every tweet you've ever liked.
 
+Try it in your browser: https://eleetyson.github.io/twarchive/
+
+![twarchive home screen](docs/screenshot.png)
+
 twarchive is a small local app for searching the liked tweets in your X/Twitter archive.
 
 - Free
